@@ -116,7 +116,7 @@ Restart DSH.
    `C:\Users\<you>\.dsh\profiles\desktop\node_modules\dsh-world-clock`.
 2. In `C:\Users\<you>\.dsh\profiles\desktop\package.json`, add
    `"dsh-world-clock"` to `dsh.profile.bundles` (and a
-   `"dsh-world-clock": "0.5.2"` entry to `dependencies` if you track versions).
+   `"dsh-world-clock": "0.5.3"` entry to `dependencies` if you track versions).
 3. Restart DSH Desktop.
 
 ### Updating an existing installation

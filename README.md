@@ -114,7 +114,7 @@ dsh plugin --profile desktop add "D:\путь\к\dsh-world-clock-<версия>.
    `C:\Users\<вы>\.dsh\profiles\desktop\node_modules\dsh-world-clock`.
 2. В `C:\Users\<вы>\.dsh\profiles\desktop\package.json` добавьте
    `"dsh-world-clock"` в `dsh.profile.bundles` (и запись
-   `"dsh-world-clock": "0.4.1"` в `dependencies`, если ведёте учёт).
+   `"dsh-world-clock": "0.5.3"` в `dependencies`, если ведёте учёт).
 3. Перезапустите DSH Desktop.
 
 ### Обновление уже установленного
