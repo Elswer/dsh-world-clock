@@ -1,0 +1,62 @@
+name: Publish
+
+# Runs for release tags such as v0.5.2.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # npm@latest (12.x) requires Node ^22.22.2 || ^24.15.0 || >=26.
+          # Node 24 also supports Trusted Publishing and provenance.
+          node-version: '24'
+          # Do not add registry-url: an empty NODE_AUTH_TOKEN overrides OIDC,
+          # and npm publish would fail with 404.
+
+      - name: Check tag matches package.json version
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "package.json: $PKG, tag: $TAG — the tag must match the manifest version"
+            exit 1
+          fi
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Tests and license checks
+        run: npm test
+
+      - name: Check npm package contents
+        run: npm pack --dry-run
+
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      - name: Check whether the version is already published
+        id: published
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          NAME=$(node -p "require('./package.json').name")
+          if npm view "${NAME}@${PKG}" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Version ${PKG} is already in npm — publish skipped."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to npm
+        if: steps.published.outputs.exists != 'true'
+        run: npm publish --provenance --access public

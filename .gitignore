@@ -1,0 +1,8 @@
+node_modules/
+out/
+dist/
+.npm-cache/
+.dsh-test/
+*.tgz
+*.log
+HANDOFF-BALANCE.md

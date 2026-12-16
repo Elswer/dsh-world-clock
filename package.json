@@ -1,0 +1,73 @@
+{
+  "name": "dsh-world-clock",
+  "version": "0.5.2",
+  "description": "World clock and task spending in the DeepSeek Harness chat column. Мировые часы и баланс задачи в колонке чата DeepSeek Harness.",
+  "license": "MIT",
+  "author": "Elswer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Elswer/dsh-world-clock.git"
+  },
+  "homepage": "https://github.com/Elswer/dsh-world-clock#readme",
+  "bugs": {
+    "url": "https://github.com/Elswer/dsh-world-clock/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "screenshot.png"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/pricing.js && node --check lib/usage.js && node --check scripts/install-profile.mjs",
+    "test": "node test/client.test.mjs && node test/usage.test.mjs && node test/pricing.test.mjs && node test/projection.test.mjs && node test/license.test.mjs && node test/secrets.test.mjs",
+    "test:preview": "node test/render-preview.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "clock",
+    "timezone",
+    "world-clock",
+    "balance",
+    "tokens",
+    "report"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  }
+}
